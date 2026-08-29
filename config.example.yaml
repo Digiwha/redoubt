@@ -14,7 +14,8 @@ bind: localhost
 # executable's directory. Defaults to "prepper.db" next to the binary.
 # db: prepper.db
 
-# Household size and unit preference, used to seed the settings table on
-# first run only — after that, edit these from the Settings page instead.
+# Household size, used to seed the settings table on first run only — after
+# that, edit it from the Settings page instead. Redoubt uses metric units
+# (litres, kilograms) throughout.
 household_size: 1
-units: imperial
+units: metric

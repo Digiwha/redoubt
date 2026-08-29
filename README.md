@@ -10,10 +10,10 @@ Pi, or a USB stick.
 ## Modules
 
 - **Dashboard** — household overview: days of supply, expiration warnings, status across modules
-- **Food** / **Water** — inventory, calorie/gallon tracking, expiration warnings, days-of-supply calculator
+- **Food** / **Water** — inventory, calorie/litre tracking, expiration warnings, days-of-supply calculator
 - **Armory** — firearms, ammunition, magazines, cleaning/maintenance log
 - **Comms** — radio frequencies, contact roster, net schedules, message log, signal reports
-- **Settings** — household size and imperial/metric units
+- **Settings** — household size and location label (metric units throughout)
 
 Planned: Medical/First Aid, Power & Fuel, Bug-Out Checklist, Documents Vault,
 Skills & Training Log, Barter & Financial, Situational Journal.
@@ -32,7 +32,7 @@ cp config.example.yaml config.yaml
 
 This opens a dashboard at `localhost:8080` by default. See
 `config.example.yaml` for available settings (port, bind address, database
-path, household size, units).
+path, household size).
 
 Check which build you're running with:
 

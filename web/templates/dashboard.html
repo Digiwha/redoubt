@@ -12,8 +12,29 @@
         <h2>Water</h2>
         <p class="big-number">{{printf "%.1f" .WaterDaysOfSupply}}</p>
         <p class="label">days of supply</p>
-        <p class="sub">{{printf "%.1f" .TotalGallons}} total gallons &middot; household of {{.HouseholdSize}}</p>
+        <p class="sub">{{printf "%.1f" .TotalLiters}} total litres &middot; household of {{.HouseholdSize}}</p>
     </div>
+</section>
+
+<section class="supply-cards">
+    <a class="card card-link" href="/armory/firearms/">
+        <h2>Armory</h2>
+        <p class="big-number">{{.FirearmsCount}}</p>
+        <p class="label">firearms</p>
+        <p class="sub">{{.AmmoRounds}} rounds of ammo &middot; {{.MagazinesCount}} magazines</p>
+    </a>
+    <a class="card card-link" href="/comms/frequencies/">
+        <h2>Comms</h2>
+        <p class="big-number">{{.FrequenciesCount}}</p>
+        <p class="label">frequencies logged</p>
+        <p class="sub">{{.ContactsCount}} contacts &middot; {{.NetSchedulesCount}} net schedules</p>
+    </a>
+    <a class="card card-link" href="/settings/">
+        <h2>Settings</h2>
+        <p class="big-number">{{.HouseholdSize}}</p>
+        <p class="label">household size</p>
+        <p class="sub">{{if .LocationLabel}}{{.LocationLabel}}{{else}}No location label set{{end}} &middot; metric units</p>
+    </a>
 </section>
 
 <section class="expiring">

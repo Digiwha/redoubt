@@ -4,7 +4,7 @@
       hx-target="#water-table-wrap" hx-swap="outerHTML"
       hx-on::after-request="if(event.detail.successful) this.reset()">
     <label>Name / source<input type="text" name="name" value="{{if .}}{{.Name}}{{end}}" required></label>
-    <label>Gallons<input type="number" step="any" name="gallons" value="{{if .}}{{.Gallons}}{{end}}" required></label>
+    <label>Litres<input type="number" step="any" name="liters" value="{{if .}}{{.Liters}}{{end}}" required></label>
     <label>Purification<input type="text" name="purification_method" value="{{if .}}{{.PurificationMethod}}{{end}}" placeholder="filter, boil, tablets, none"></label>
     <label>Expires<input type="date" name="expires_at" value="{{if .}}{{.ExpiresAt}}{{end}}"></label>
     <label>Location<input type="text" name="location" value="{{if .}}{{.Location}}{{end}}"></label>

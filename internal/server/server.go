@@ -29,7 +29,7 @@ func New(db *sql.DB) http.Handler {
 	armoryStore := armory.NewStore(db)
 	commsStore := comms.NewStore(db)
 
-	dashboard.Register(mux, settingsStore, foodStore, waterStore)
+	dashboard.Register(mux, settingsStore, foodStore, waterStore, armoryStore, commsStore)
 	settings.Register(mux, settingsStore)
 	food.Register(mux, foodStore)
 	water.Register(mux, waterStore)

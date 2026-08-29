@@ -11,11 +11,9 @@
     <label>Household size
         <input type="number" min="1" step="1" name="household_size" value="{{.Settings.HouseholdSize}}" required>
     </label>
+    <input type="hidden" name="units" value="metric">
     <label>Units
-        <select name="units">
-            <option value="imperial" {{if eq .Settings.Units "imperial"}}selected{{end}}>Imperial</option>
-            <option value="metric" {{if eq .Settings.Units "metric"}}selected{{end}}>Metric</option>
-        </select>
+        <input type="text" value="Metric (litres, kilograms)" disabled>
     </label>
     <label class="wide">Location label
         <input type="text" name="location_label" value="{{.Settings.LocationLabel}}" placeholder="e.g. Main cabin">

@@ -26,7 +26,7 @@ const (
 	defaultBind          = "localhost"
 	defaultDBName        = "prepper.db"
 	defaultHouseholdSize = 1
-	defaultUnits         = "imperial"
+	defaultUnits         = "metric"
 )
 
 // fileConfig mirrors Config but every field is a pointer so we can tell

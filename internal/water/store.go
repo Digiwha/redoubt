@@ -16,7 +16,7 @@ func NewStore(db *sql.DB) *Store {
 
 func (s *Store) List() ([]Item, error) {
 	rows, err := s.db.Query(`
-		SELECT id, name, gallons, purification_method,
+		SELECT id, name, liters, purification_method,
 		       COALESCE(expires_at, ''), location, notes, created_at, updated_at
 		FROM water_items
 		ORDER BY
@@ -32,7 +32,7 @@ func (s *Store) List() ([]Item, error) {
 	var items []Item
 	for rows.Next() {
 		var it Item
-		if err := rows.Scan(&it.ID, &it.Name, &it.Gallons, &it.PurificationMethod,
+		if err := rows.Scan(&it.ID, &it.Name, &it.Liters, &it.PurificationMethod,
 			&it.ExpiresAt, &it.Location, &it.Notes, &it.CreatedAt, &it.UpdatedAt); err != nil {
 			return nil, fmt.Errorf("scanning water item: %w", err)
 		}
@@ -44,10 +44,10 @@ func (s *Store) List() ([]Item, error) {
 func (s *Store) Get(id int64) (Item, error) {
 	var it Item
 	err := s.db.QueryRow(`
-		SELECT id, name, gallons, purification_method,
+		SELECT id, name, liters, purification_method,
 		       COALESCE(expires_at, ''), location, notes, created_at, updated_at
 		FROM water_items WHERE id = ?
-	`, id).Scan(&it.ID, &it.Name, &it.Gallons, &it.PurificationMethod,
+	`, id).Scan(&it.ID, &it.Name, &it.Liters, &it.PurificationMethod,
 		&it.ExpiresAt, &it.Location, &it.Notes, &it.CreatedAt, &it.UpdatedAt)
 	if err != nil {
 		return Item{}, fmt.Errorf("loading water item %d: %w", id, err)
@@ -59,9 +59,9 @@ func (s *Store) Create(it Item) (int64, error) {
 	now := time.Now().UTC().Format(time.RFC3339)
 	res, err := s.db.Exec(`
 		INSERT INTO water_items
-			(name, gallons, purification_method, expires_at, location, notes, created_at, updated_at)
+			(name, liters, purification_method, expires_at, location, notes, created_at, updated_at)
 		VALUES (?, ?, ?, NULLIF(?, ''), ?, ?, ?, ?)
-	`, it.Name, it.Gallons, it.PurificationMethod, it.ExpiresAt, it.Location, it.Notes, now, now)
+	`, it.Name, it.Liters, it.PurificationMethod, it.ExpiresAt, it.Location, it.Notes, now, now)
 	if err != nil {
 		return 0, fmt.Errorf("creating water item: %w", err)
 	}
@@ -72,10 +72,10 @@ func (s *Store) Update(it Item) error {
 	now := time.Now().UTC().Format(time.RFC3339)
 	_, err := s.db.Exec(`
 		UPDATE water_items
-		SET name = ?, gallons = ?, purification_method = ?,
+		SET name = ?, liters = ?, purification_method = ?,
 		    expires_at = NULLIF(?, ''), location = ?, notes = ?, updated_at = ?
 		WHERE id = ?
-	`, it.Name, it.Gallons, it.PurificationMethod, it.ExpiresAt, it.Location, it.Notes, now, it.ID)
+	`, it.Name, it.Liters, it.PurificationMethod, it.ExpiresAt, it.Location, it.Notes, now, it.ID)
 	if err != nil {
 		return fmt.Errorf("updating water item %d: %w", it.ID, err)
 	}
@@ -95,7 +95,7 @@ func (s *Store) Delete(id int64) error {
 func (s *Store) ExpiringWithin(days int) ([]Item, error) {
 	cutoff := time.Now().UTC().AddDate(0, 0, days).Format("2006-01-02")
 	rows, err := s.db.Query(`
-		SELECT id, name, gallons, purification_method,
+		SELECT id, name, liters, purification_method,
 		       COALESCE(expires_at, ''), location, notes, created_at, updated_at
 		FROM water_items
 		WHERE expires_at IS NOT NULL AND expires_at != '' AND expires_at <= ?
@@ -109,7 +109,7 @@ func (s *Store) ExpiringWithin(days int) ([]Item, error) {
 	var items []Item
 	for rows.Next() {
 		var it Item
-		if err := rows.Scan(&it.ID, &it.Name, &it.Gallons, &it.PurificationMethod,
+		if err := rows.Scan(&it.ID, &it.Name, &it.Liters, &it.PurificationMethod,
 			&it.ExpiresAt, &it.Location, &it.Notes, &it.CreatedAt, &it.UpdatedAt); err != nil {
 			return nil, fmt.Errorf("scanning water item: %w", err)
 		}
@@ -118,12 +118,12 @@ func (s *Store) ExpiringWithin(days int) ([]Item, error) {
 	return items, rows.Err()
 }
 
-// TotalGallons sums gallons across all water_items.
-func (s *Store) TotalGallons() (float64, error) {
+// TotalLiters sums liters across all water_items.
+func (s *Store) TotalLiters() (float64, error) {
 	var total float64
-	err := s.db.QueryRow(`SELECT COALESCE(SUM(gallons), 0) FROM water_items`).Scan(&total)
+	err := s.db.QueryRow(`SELECT COALESCE(SUM(liters), 0) FROM water_items`).Scan(&total)
 	if err != nil {
-		return 0, fmt.Errorf("summing water gallons: %w", err)
+		return 0, fmt.Errorf("summing water liters: %w", err)
 	}
 	return total, nil
 }

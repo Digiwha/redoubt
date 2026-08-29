@@ -11,7 +11,7 @@ import (
 type Item struct {
 	ID                 int64
 	Name               string
-	Gallons            float64
+	Liters             float64
 	PurificationMethod string
 	ExpiresAt          string // YYYY-MM-DD, empty if not applicable
 	Location           string

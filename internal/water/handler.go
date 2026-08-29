@@ -123,14 +123,14 @@ func parseItem(r *http.Request, id int64) (Item, error) {
 	if err := r.ParseForm(); err != nil {
 		return Item{}, err
 	}
-	gallons, err := formutil.Float(r.FormValue("gallons"))
+	liters, err := formutil.Float(r.FormValue("liters"))
 	if err != nil {
 		return Item{}, err
 	}
 	return Item{
 		ID:                 id,
 		Name:               r.FormValue("name"),
-		Gallons:            gallons,
+		Liters:             liters,
 		PurificationMethod: r.FormValue("purification_method"),
 		ExpiresAt:          r.FormValue("expires_at"),
 		Location:           r.FormValue("location"),

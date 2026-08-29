@@ -69,7 +69,7 @@ Every module follows the same three-layer shape so new modules are mechanical to
    mounted into the main router
 
 ### Shared/cross-cutting tables
-- `settings` — household size, unit preferences (imperial/metric), location labels.
+- `settings` — household size, location labels. Units are metric throughout.
   Needed from day one since Food & Water's "days of supply" calculator depends on
   household size.
 
@@ -82,10 +82,10 @@ discriminator), joined together only in the UI/reporting layer:
 
 - `food_items`: name, category, quantity, unit, calories_per_unit, expires_at,
   location, notes
-- `water_items`: name/source, gallons, purification_method, expires_at (if
+- `water_items`: name/source, liters, purification_method, expires_at (if
   applicable), location, notes
 - Shared calculator: total calories ÷ household_size ÷ 2000/day, and total
-  gallons ÷ household_size ÷ 1 gal/day → "days of supply" for each, surfaced
+  liters ÷ household_size ÷ 4 L/day → "days of supply" for each, surfaced
   together in one dashboard view
 - Expiration/rotation warnings, color-coded (expired / expiring soon / good)
 - Basic CRUD UI: sortable/filterable inventory table, quick add/edit/delete

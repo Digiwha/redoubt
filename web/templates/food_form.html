@@ -6,7 +6,7 @@
     <label>Name<input type="text" name="name" value="{{if .}}{{.Name}}{{end}}" required></label>
     <label>Category<input type="text" name="category" value="{{if .}}{{.Category}}{{end}}"></label>
     <label>Quantity<input type="number" step="any" name="quantity" value="{{if .}}{{.Quantity}}{{end}}" required></label>
-    <label>Unit<input type="text" name="unit" value="{{if .}}{{.Unit}}{{end}}" placeholder="cans, lbs, ..."></label>
+    <label>Unit<input type="text" name="unit" value="{{if .}}{{.Unit}}{{end}}" placeholder="cans, kg, ..."></label>
     <label>Calories/unit<input type="number" step="any" name="calories_per_unit" value="{{if .}}{{.CaloriesPerUnit}}{{end}}"></label>
     <label>Expires<input type="date" name="expires_at" value="{{if .}}{{.ExpiresAt}}{{end}}"></label>
     <label>Location<input type="text" name="location" value="{{if .}}{{.Location}}{{end}}"></label>
