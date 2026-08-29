@@ -1,0 +1,24 @@
+{{define "armory_maintenance_form"}}
+<form id="maintenance-form" class="item-form"
+      {{if .Entry}}hx-put="/armory/maintenance/items/{{.Entry.ID}}"{{else}}hx-post="/armory/maintenance/items"{{end}}
+      hx-target="#maintenance-table-wrap" hx-swap="outerHTML"
+      hx-on::after-request="if(event.detail.successful) this.reset()">
+    <label>Firearm
+        <select name="firearm_id" required>
+            <option value="">Select…</option>
+            {{$entry := .Entry}}
+            {{range .Firearms}}
+            <option value="{{.ID}}" {{if and $entry (eq $entry.FirearmID .ID)}}selected{{end}}>{{.Name}}</option>
+            {{end}}
+        </select>
+    </label>
+    <label>Date<input type="date" name="performed_at" value="{{if .Entry}}{{.Entry.PerformedAt}}{{end}}" required></label>
+    <label class="wide">Description<input type="text" name="description" value="{{if .Entry}}{{.Entry.Description}}{{end}}" placeholder="cleaned, inspected, repaired, ..."></label>
+    <label>Rounds fired<input type="number" step="1" name="rounds_fired" value="{{if .Entry}}{{.Entry.RoundsFired}}{{else}}0{{end}}"></label>
+    <label class="wide">Notes<input type="text" name="notes" value="{{if .Entry}}{{.Entry.Notes}}{{end}}"></label>
+    <div class="form-actions">
+        <button type="submit">{{if .Entry}}Save{{else}}Add{{end}}</button>
+        {{if .Entry}}<a href="/armory/maintenance/items/new" hx-get="/armory/maintenance/items/new" hx-target="#maintenance-form-wrap" hx-swap="innerHTML">Cancel</a>{{end}}
+    </div>
+</form>
+{{end}}

@@ -1,0 +1,37 @@
+{{define "armory_firearms_table"}}
+<div id="firearms-table-wrap">
+    <table class="inv-table">
+        <thead>
+            <tr>
+                <th>Name</th><th>Make</th><th>Model</th><th>Caliber</th>
+                <th>Serial</th><th>Acquired</th><th>Rounds</th><th>Location</th><th></th>
+            </tr>
+        </thead>
+        <tbody>
+            {{range .Items}}
+            <tr>
+                <td>{{.Name}}</td>
+                <td>{{.Make}}</td>
+                <td>{{.Model}}</td>
+                <td>{{.Caliber}}</td>
+                <td>{{.SerialNumber}}</td>
+                <td>{{if .AcquiredDate}}{{.AcquiredDate}}{{else}}—{{end}}</td>
+                <td>{{.RoundCount}}</td>
+                <td>{{.Location}}</td>
+                <td class="actions">
+                    <a href="/armory/firearms/items/{{.ID}}/edit" hx-get="/armory/firearms/items/{{.ID}}/edit" hx-target="#firearms-form-wrap" hx-swap="innerHTML">Edit</a>
+                    <button hx-delete="/armory/firearms/items/{{.ID}}" hx-target="#firearms-table-wrap" hx-swap="outerHTML" hx-confirm="Delete {{.Name}}?">Delete</button>
+                </td>
+            </tr>
+            {{else}}
+            <tr><td colspan="9" class="empty">No firearms yet.</td></tr>
+            {{end}}
+        </tbody>
+    </table>
+</div>
+{{if .ResetForm}}
+<div id="firearms-form-wrap" hx-swap-oob="true">
+    {{template "armory_firearms_form" none}}
+</div>
+{{end}}
+{{end}}

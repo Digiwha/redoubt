@@ -1,0 +1,10 @@
+{{define "content"}}
+<h1>Armory</h1>
+{{template "armory_tabs" "maintenance"}}
+
+<div id="maintenance-form-wrap">
+    {{template "armory_maintenance_form" .}}
+</div>
+
+{{template "armory_maintenance_table" .}}
+{{end}}

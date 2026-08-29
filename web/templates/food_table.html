@@ -1,0 +1,37 @@
+{{define "food_table"}}
+<div id="food-table-wrap">
+    <table class="inv-table">
+        <thead>
+            <tr>
+                <th>Name</th><th>Category</th><th>Qty</th><th>Unit</th>
+                <th>Cal/unit</th><th>Total cal</th><th>Expires</th><th>Location</th><th></th>
+            </tr>
+        </thead>
+        <tbody>
+            {{range .Items}}
+            <tr class="status-{{.Status}}">
+                <td>{{.Name}}</td>
+                <td>{{.Category}}</td>
+                <td>{{.Quantity}}</td>
+                <td>{{.Unit}}</td>
+                <td>{{.CaloriesPerUnit}}</td>
+                <td>{{.TotalCalories}}</td>
+                <td>{{if .ExpiresAt}}{{.ExpiresAt}}{{else}}—{{end}}</td>
+                <td>{{.Location}}</td>
+                <td class="actions">
+                    <a href="/food/items/{{.ID}}/edit" hx-get="/food/items/{{.ID}}/edit" hx-target="#food-form-wrap" hx-swap="innerHTML">Edit</a>
+                    <button hx-delete="/food/items/{{.ID}}" hx-target="#food-table-wrap" hx-swap="outerHTML" hx-confirm="Delete {{.Name}}?">Delete</button>
+                </td>
+            </tr>
+            {{else}}
+            <tr><td colspan="9" class="empty">No food items yet.</td></tr>
+            {{end}}
+        </tbody>
+    </table>
+</div>
+{{if .ResetForm}}
+<div id="food-form-wrap" hx-swap-oob="true">
+    {{template "food_form" none}}
+</div>
+{{end}}
+{{end}}

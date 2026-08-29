@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+        content="Redoubt is a single-binary, offline-first toolkit for disaster preparedness — inventory, logistics, and logging for food, water, armory, and communications.">
+    <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+    <link rel="shortcut icon" href="assets/favicon.ico">
+    <title>Redoubt | Offline-First Disaster Preparedness</title>
+    <link rel="stylesheet" href="assets/styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&family=JetBrains+Mono:wght@400;700&display=swap"
+        rel="stylesheet">
+</head>
+
+<body>
+
+    <nav class="navbar">
+        <div class="container">
+            <div class="logo">REDOUBT</div>
+            <div class="nav-links">
+                <a href="#philosophy">Philosophy</a>
+                <a href="#modules">Modules</a>
+                <!-- TODO: swap in the real repo URL once it's published -->
+                <a href="https://github.com/USERNAME/redoubt" target="_blank" rel="noopener noreferrer"
+                    class="btn btn-small"><i class="fa-brands fa-github"></i> GitHub</a>
+            </div>
+        </div>
+    </nav>
+
+    <header class="hero" style="text-align: center;">
+        <div class="container">
+            <span class="badge">OFFLINE FIRST • SINGLE BINARY</span>
+            <h1 style="margin-bottom: 20px;">REDOUBT</h1>
+            <p class="lead" style="max-width: 700px; margin-left: auto; margin-right: auto;">
+                A single-binary, offline-first toolkit for disaster preparedness — inventory, logistics, and
+                logging for food &amp; water, firearms &amp; ammunition, and communications.
+                No cloud. No subscriptions. No telemetry. Runs on a laptop, a Raspberry Pi, or a USB stick.
+            </p>
+            <div class="hero-ctas">
+                <!-- TODO: swap in the real repo URL once it's published -->
+                <a href="https://github.com/USERNAME/redoubt" target="_blank" rel="noopener noreferrer"
+                    class="btn btn-primary"><i class="fa-brands fa-github"></i> View on GitHub</a>
+                <a href="#get-started" class="btn btn-small">Build from source</a>
+            </div>
+        </div>
+    </header>
+
+    <section id="philosophy" class="section bg-darker">
+        <div class="container">
+            <div class="grid-3">
+                <div class="feature-card">
+                    <i class="fa-solid fa-server feature-icon"></i>
+                    <h3>Air-Gap Ready</h3>
+                    <p>Redoubt is designed to run without an internet connection. If the grid goes down, your
+                        software stays up.</p>
+                </div>
+                <div class="feature-card">
+                    <i class="fa-brands fa-golang feature-icon"></i>
+                    <h3>Single Go Binary</h3>
+                    <p>Written in Go and shipped as one self-contained binary — no runtime, no npm, no install
+                        step. Cross-compiles down to a Raspberry Pi.</p>
+                </div>
+                <div class="feature-card">
+                    <i class="fa-solid fa-database feature-icon"></i>
+                    <h3>Own Your Data</h3>
+                    <p>Your data lives in a local SQLite file next to the binary. No accounts, no cloud, no
+                        telemetry — free and MIT licensed, forever.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="modules" class="section">
+        <div class="container">
+            <div class="section-header">
+                <h2>MODULES</h2>
+                <div class="divider"></div>
+                <p class="subtext">One binary, one dashboard — modules cover different parts of
+                    preparedness and work together.</p>
+            </div>
+
+            <div class="product-grid">
+
+                <div class="product-card active">
+                    <div class="card-status status-live">AVAILABLE</div>
+                    <div class="card-icon"><i class="fa-solid fa-gauge-high"></i></div>
+                    <h3>DASHBOARD</h3>
+                    <p class="card-desc">At-a-glance household overview — days of supply, expiration
+                        warnings, and status across every module.</p>
+                </div>
+
+                <div class="product-card active">
+                    <div class="card-status status-live">AVAILABLE</div>
+                    <div class="card-icon"><i class="fa-solid fa-wheat-awn"></i></div>
+                    <h3>FOOD</h3>
+                    <p class="card-desc">Food inventory with calorie tracking, expiration warnings, and
+                        household-size-based days-of-supply calculations.</p>
+                </div>
+
+                <div class="product-card active">
+                    <div class="card-status status-live">AVAILABLE</div>
+                    <div class="card-icon"><i class="fa-solid fa-droplet"></i></div>
+                    <h3>WATER</h3>
+                    <p class="card-desc">Water stock by source and purification method, with the same
+                        days-of-supply and expiration tracking as Food.</p>
+                </div>
+
+                <div class="product-card active">
+                    <div class="card-status status-live">AVAILABLE</div>
+                    <div class="card-icon"><i class="fa-solid fa-shield-halved"></i></div>
+                    <h3>ARMORY</h3>
+                    <p class="card-desc">Firearms, ammunition, and magazines, with a cleaning and
+                        maintenance log.</p>
+                </div>
+
+                <div class="product-card active">
+                    <div class="card-status status-live">AVAILABLE</div>
+                    <div class="card-icon"><i class="fa-solid fa-tower-broadcast"></i></div>
+                    <h3>COMMS</h3>
+                    <p class="card-desc">Radio frequencies, contact roster, net schedules, message log, and
+                        signal reports.</p>
+                </div>
+
+                <div class="product-card active">
+                    <div class="card-status status-live">AVAILABLE</div>
+                    <div class="card-icon"><i class="fa-solid fa-sliders"></i></div>
+                    <h3>SETTINGS</h3>
+                    <p class="card-desc">Household size and imperial/metric units, used across every
+                        module's calculations.</p>
+                </div>
+
+                <div class="product-card dev">
+                    <div class="card-status status-dev">PLANNED</div>
+                    <div class="card-icon"><i class="fa-solid fa-kit-medical"></i></div>
+                    <h3>MEDICAL / FIRST AID</h3>
+                    <p class="card-desc">Supplies with expiration tracking, prescriptions, and basic
+                        protocol references.</p>
+                </div>
+
+                <div class="product-card dev">
+                    <div class="card-status status-dev">PLANNED</div>
+                    <div class="card-icon"><i class="fa-solid fa-gas-pump"></i></div>
+                    <h3>POWER &amp; FUEL</h3>
+                    <p class="card-desc">Generator run hours, fuel stock rotation reminders, and
+                        solar/battery bank status.</p>
+                </div>
+
+                <div class="product-card dev">
+                    <div class="card-status status-dev">PLANNED</div>
+                    <div class="card-icon"><i class="fa-solid fa-backpack"></i></div>
+                    <h3>BUG-OUT CHECKLIST</h3>
+                    <p class="card-desc">Per-person go-bag kits with weight tracking and gear condition.</p>
+                </div>
+
+                <div class="product-card dev">
+                    <div class="card-status status-dev">PLANNED</div>
+                    <div class="card-icon"><i class="fa-solid fa-vault"></i></div>
+                    <h3>DOCUMENTS VAULT</h3>
+                    <p class="card-desc">Encrypted local storage for scanned IDs, deeds, and insurance
+                        documents.</p>
+                </div>
+
+                <div class="product-card dev">
+                    <div class="card-status status-dev">PLANNED</div>
+                    <div class="card-icon"><i class="fa-solid fa-graduation-cap"></i></div>
+                    <h3>SKILLS &amp; TRAINING LOG</h3>
+                    <p class="card-desc">Certifications and drills with expiration tracking.</p>
+                </div>
+
+                <div class="product-card dev">
+                    <div class="card-status status-dev">PLANNED</div>
+                    <div class="card-icon"><i class="fa-solid fa-coins"></i></div>
+                    <h3>BARTER &amp; FINANCIAL</h3>
+                    <p class="card-desc">Precious metals, cash reserves, and barter-goods inventory.</p>
+                </div>
+
+                <div class="product-card dev">
+                    <div class="card-status status-dev">PLANNED</div>
+                    <div class="card-icon"><i class="fa-solid fa-book"></i></div>
+                    <h3>SITUATIONAL JOURNAL</h3>
+                    <p class="card-desc">Dated freeform log entries for tracking events over time.</p>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <section id="get-started" class="section bg-darker">
+        <div class="container">
+            <div class="section-header">
+                <h2>GET STARTED</h2>
+                <div class="divider"></div>
+                <p class="subtext">No installer, no package registry — clone it and build the binary yourself.</p>
+            </div>
+            <div class="install-box">
+                <pre><span class="comment"># requires Go 1.27+</span>
+<span class="prompt">$</span> git clone https://github.com/USERNAME/redoubt.git
+<span class="prompt">$</span> cd redoubt
+<span class="prompt">$</span> go build -o redoubt .
+<span class="prompt">$</span> cp config.example.yaml config.yaml
+<span class="prompt">$</span> ./redoubt</pre>
+            </div>
+            <p class="install-note">Opens a dashboard at <code>localhost:8080</code> — no accounts, no network
+                required.</p>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container footer-content">
+            <div class="footer-left">
+                <h4>REDOUBT</h4>
+                <p>Free and open source, MIT licensed. A passion project by Manifest Software.</p>
+            </div>
+            <div class="footer-right">
+                <!-- TODO: swap in the real repo URL once it's published -->
+                <a href="https://github.com/USERNAME/redoubt" target="_blank" rel="noopener noreferrer">GitHub</a>
+                <a href="mailto:manifest.support@proton.me">Contact</a>
+            </div>
+        </div>
+    </footer>
+
+</body>
+
+</html>

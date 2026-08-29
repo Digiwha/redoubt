@@ -1,0 +1,32 @@
+{{define "armory_magazines_table"}}
+<div id="magazines-table-wrap">
+    <table class="inv-table">
+        <thead>
+            <tr>
+                <th>Caliber</th><th>Capacity</th><th>Quantity</th><th>Condition</th><th></th>
+            </tr>
+        </thead>
+        <tbody>
+            {{range .Items}}
+            <tr>
+                <td>{{.Caliber}}</td>
+                <td>{{.Capacity}}</td>
+                <td>{{.Quantity}}</td>
+                <td>{{.Condition}}</td>
+                <td class="actions">
+                    <a href="/armory/magazines/items/{{.ID}}/edit" hx-get="/armory/magazines/items/{{.ID}}/edit" hx-target="#magazines-form-wrap" hx-swap="innerHTML">Edit</a>
+                    <button hx-delete="/armory/magazines/items/{{.ID}}" hx-target="#magazines-table-wrap" hx-swap="outerHTML" hx-confirm="Delete {{.Caliber}} magazines?">Delete</button>
+                </td>
+            </tr>
+            {{else}}
+            <tr><td colspan="5" class="empty">No magazines yet.</td></tr>
+            {{end}}
+        </tbody>
+    </table>
+</div>
+{{if .ResetForm}}
+<div id="magazines-form-wrap" hx-swap-oob="true">
+    {{template "armory_magazines_form" none}}
+</div>
+{{end}}
+{{end}}

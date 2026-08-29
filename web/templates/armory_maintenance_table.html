@@ -1,0 +1,32 @@
+{{define "armory_maintenance_table"}}
+<div id="maintenance-table-wrap">
+    <table class="inv-table">
+        <thead>
+            <tr>
+                <th>Date</th><th>Firearm</th><th>Description</th><th>Rounds fired</th><th></th>
+            </tr>
+        </thead>
+        <tbody>
+            {{range .Items}}
+            <tr>
+                <td>{{.PerformedAt}}</td>
+                <td>{{.FirearmName}}</td>
+                <td>{{.Description}}</td>
+                <td>{{.RoundsFired}}</td>
+                <td class="actions">
+                    <a href="/armory/maintenance/items/{{.ID}}/edit" hx-get="/armory/maintenance/items/{{.ID}}/edit" hx-target="#maintenance-form-wrap" hx-swap="innerHTML">Edit</a>
+                    <button hx-delete="/armory/maintenance/items/{{.ID}}" hx-target="#maintenance-table-wrap" hx-swap="outerHTML" hx-confirm="Delete this maintenance entry?">Delete</button>
+                </td>
+            </tr>
+            {{else}}
+            <tr><td colspan="5" class="empty">No maintenance log entries yet.</td></tr>
+            {{end}}
+        </tbody>
+    </table>
+</div>
+{{if .ResetForm}}
+<div id="maintenance-form-wrap" hx-swap-oob="true">
+    {{template "armory_maintenance_form" .}}
+</div>
+{{end}}
+{{end}}

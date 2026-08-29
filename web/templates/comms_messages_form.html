@@ -1,0 +1,17 @@
+{{define "comms_messages_form"}}
+<form id="messages-form" class="item-form"
+      {{if .}}hx-put="/comms/messages/items/{{.ID}}"{{else}}hx-post="/comms/messages/items"{{end}}
+      hx-target="#messages-table-wrap" hx-swap="outerHTML"
+      hx-on::after-request="if(event.detail.successful) this.reset()">
+    <label>Date<input type="date" name="logged_at" value="{{if .}}{{.LoggedAt}}{{end}}" required></label>
+    <label>From<input type="text" name="from_party" value="{{if .}}{{.FromParty}}{{end}}"></label>
+    <label>To<input type="text" name="to_party" value="{{if .}}{{.ToParty}}{{end}}"></label>
+    <label>Frequency<input type="text" name="frequency_ref" value="{{if .}}{{.FrequencyRef}}{{end}}"></label>
+    <label class="wide">Summary<input type="text" name="summary" value="{{if .}}{{.Summary}}{{end}}"></label>
+    <label class="wide">Notes<input type="text" name="notes" value="{{if .}}{{.Notes}}{{end}}"></label>
+    <div class="form-actions">
+        <button type="submit">{{if .}}Save{{else}}Add{{end}}</button>
+        {{if .}}<a href="/comms/messages/items/new" hx-get="/comms/messages/items/new" hx-target="#messages-form-wrap" hx-swap="innerHTML">Cancel</a>{{end}}
+    </div>
+</form>
+{{end}}

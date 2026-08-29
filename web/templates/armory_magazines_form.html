@@ -1,0 +1,16 @@
+{{define "armory_magazines_form"}}
+<form id="magazines-form" class="item-form"
+      {{if .}}hx-put="/armory/magazines/items/{{.ID}}"{{else}}hx-post="/armory/magazines/items"{{end}}
+      hx-target="#magazines-table-wrap" hx-swap="outerHTML"
+      hx-on::after-request="if(event.detail.successful) this.reset()">
+    <label>Caliber<input type="text" name="caliber" value="{{if .}}{{.Caliber}}{{end}}" required></label>
+    <label>Capacity<input type="number" step="1" name="capacity" value="{{if .}}{{.Capacity}}{{end}}"></label>
+    <label>Quantity<input type="number" step="1" name="quantity" value="{{if .}}{{.Quantity}}{{else}}1{{end}}" required></label>
+    <label>Condition<input type="text" name="condition" value="{{if .}}{{.Condition}}{{end}}" placeholder="good, worn, ..."></label>
+    <label class="wide">Notes<input type="text" name="notes" value="{{if .}}{{.Notes}}{{end}}"></label>
+    <div class="form-actions">
+        <button type="submit">{{if .}}Save{{else}}Add{{end}}</button>
+        {{if .}}<a href="/armory/magazines/items/new" hx-get="/armory/magazines/items/new" hx-target="#magazines-form-wrap" hx-swap="innerHTML">Cancel</a>{{end}}
+    </div>
+</form>
+{{end}}

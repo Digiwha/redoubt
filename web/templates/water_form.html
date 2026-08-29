@@ -1,0 +1,17 @@
+{{define "water_form"}}
+<form id="water-form" class="item-form"
+      {{if .}}hx-put="/water/items/{{.ID}}"{{else}}hx-post="/water/items"{{end}}
+      hx-target="#water-table-wrap" hx-swap="outerHTML"
+      hx-on::after-request="if(event.detail.successful) this.reset()">
+    <label>Name / source<input type="text" name="name" value="{{if .}}{{.Name}}{{end}}" required></label>
+    <label>Gallons<input type="number" step="any" name="gallons" value="{{if .}}{{.Gallons}}{{end}}" required></label>
+    <label>Purification<input type="text" name="purification_method" value="{{if .}}{{.PurificationMethod}}{{end}}" placeholder="filter, boil, tablets, none"></label>
+    <label>Expires<input type="date" name="expires_at" value="{{if .}}{{.ExpiresAt}}{{end}}"></label>
+    <label>Location<input type="text" name="location" value="{{if .}}{{.Location}}{{end}}"></label>
+    <label class="wide">Notes<input type="text" name="notes" value="{{if .}}{{.Notes}}{{end}}"></label>
+    <div class="form-actions">
+        <button type="submit">{{if .}}Save{{else}}Add{{end}}</button>
+        {{if .}}<a href="/water/items/new" hx-get="/water/items/new" hx-target="#water-form-wrap" hx-swap="innerHTML">Cancel</a>{{end}}
+    </div>
+</form>
+{{end}}

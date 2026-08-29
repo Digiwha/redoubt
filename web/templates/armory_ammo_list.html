@@ -1,0 +1,10 @@
+{{define "content"}}
+<h1>Armory</h1>
+{{template "armory_tabs" "ammo"}}
+
+<div id="ammo-form-wrap">
+    {{template "armory_ammo_form" none}}
+</div>
+
+{{template "armory_ammo_table" .}}
+{{end}}

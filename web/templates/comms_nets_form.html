@@ -1,0 +1,15 @@
+{{define "comms_nets_form"}}
+<form id="nets-form" class="item-form"
+      {{if .}}hx-put="/comms/nets/items/{{.ID}}"{{else}}hx-post="/comms/nets/items"{{end}}
+      hx-target="#nets-table-wrap" hx-swap="outerHTML"
+      hx-on::after-request="if(event.detail.successful) this.reset()">
+    <label>Name<input type="text" name="name" value="{{if .}}{{.Name}}{{end}}" required></label>
+    <label>Frequency<input type="text" name="frequency_ref" value="{{if .}}{{.FrequencyRef}}{{end}}"></label>
+    <label>Day/Time<input type="text" name="day_time" value="{{if .}}{{.DayTime}}{{end}}" placeholder="Sundays 1900"></label>
+    <label class="wide">Notes<input type="text" name="notes" value="{{if .}}{{.Notes}}{{end}}"></label>
+    <div class="form-actions">
+        <button type="submit">{{if .}}Save{{else}}Add{{end}}</button>
+        {{if .}}<a href="/comms/nets/items/new" hx-get="/comms/nets/items/new" hx-target="#nets-form-wrap" hx-swap="innerHTML">Cancel</a>{{end}}
+    </div>
+</form>
+{{end}}

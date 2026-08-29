@@ -1,0 +1,16 @@
+{{define "comms_reports_form"}}
+<form id="reports-form" class="item-form"
+      {{if .}}hx-put="/comms/reports/items/{{.ID}}"{{else}}hx-post="/comms/reports/items"{{end}}
+      hx-target="#reports-table-wrap" hx-swap="outerHTML"
+      hx-on::after-request="if(event.detail.successful) this.reset()">
+    <label>Date<input type="date" name="logged_at" value="{{if .}}{{.LoggedAt}}{{end}}" required></label>
+    <label>Contact<input type="text" name="contact" value="{{if .}}{{.Contact}}{{end}}"></label>
+    <label>Frequency<input type="text" name="frequency_ref" value="{{if .}}{{.FrequencyRef}}{{end}}"></label>
+    <label>Report<input type="text" name="report" value="{{if .}}{{.Report}}{{end}}" placeholder="e.g. 59"></label>
+    <label class="wide">Notes<input type="text" name="notes" value="{{if .}}{{.Notes}}{{end}}"></label>
+    <div class="form-actions">
+        <button type="submit">{{if .}}Save{{else}}Add{{end}}</button>
+        {{if .}}<a href="/comms/reports/items/new" hx-get="/comms/reports/items/new" hx-target="#reports-form-wrap" hx-swap="innerHTML">Cancel</a>{{end}}
+    </div>
+</form>
+{{end}}

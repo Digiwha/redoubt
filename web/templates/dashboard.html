@@ -1,0 +1,41 @@
+{{define "content"}}
+<h1>Dashboard</h1>
+
+<section class="supply-cards">
+    <div class="card">
+        <h2>Food</h2>
+        <p class="big-number">{{printf "%.1f" .FoodDaysOfSupply}}</p>
+        <p class="label">days of supply</p>
+        <p class="sub">{{printf "%.0f" .TotalCalories}} total calories &middot; household of {{.HouseholdSize}}</p>
+    </div>
+    <div class="card">
+        <h2>Water</h2>
+        <p class="big-number">{{printf "%.1f" .WaterDaysOfSupply}}</p>
+        <p class="label">days of supply</p>
+        <p class="sub">{{printf "%.1f" .TotalGallons}} total gallons &middot; household of {{.HouseholdSize}}</p>
+    </div>
+</section>
+
+<section class="expiring">
+    <h2>Expiring / Expired ({{.SoonWindowDays}}-day window)</h2>
+    {{if or .ExpiringFood .ExpiringWater}}
+    <table class="inv-table">
+        <thead><tr><th>Type</th><th>Name</th><th>Expires</th><th>Location</th></tr></thead>
+        <tbody>
+            {{range .ExpiringFood}}
+            <tr class="status-{{.Status}}">
+                <td>Food</td><td>{{.Name}}</td><td>{{.ExpiresAt}}</td><td>{{.Location}}</td>
+            </tr>
+            {{end}}
+            {{range .ExpiringWater}}
+            <tr class="status-{{.Status}}">
+                <td>Water</td><td>{{.Name}}</td><td>{{.ExpiresAt}}</td><td>{{.Location}}</td>
+            </tr>
+            {{end}}
+        </tbody>
+    </table>
+    {{else}}
+    <p class="empty">Nothing expiring soon.</p>
+    {{end}}
+</section>
+{{end}}

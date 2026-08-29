@@ -1,0 +1,187 @@
+:root {
+    --bg: #0f1414;
+    --bg-panel: #171d1d;
+    --border: #2a3232;
+    --text: #e4e8e6;
+    --text-dim: #9aa6a3;
+    --accent: #4f9d69;
+    --good: #4f9d69;
+    --soon: #d9a441;
+    --expired: #c25a4d;
+    --font: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+}
+
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    font-family: var(--font);
+    background: var(--bg);
+    color: var(--text);
+}
+
+.topbar {
+    display: flex;
+    align-items: center;
+    gap: 2rem;
+    padding: 0.75rem 1.5rem;
+    background: var(--bg-panel);
+    border-bottom: 1px solid var(--border);
+}
+
+.topbar .brand {
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    color: var(--accent);
+}
+
+.topbar nav a {
+    color: var(--text-dim);
+    text-decoration: none;
+    margin-right: 1.25rem;
+    font-size: 0.95rem;
+}
+
+.topbar nav a:hover { color: var(--text); }
+
+.content {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 1.5rem;
+}
+
+h1 { margin-top: 0; }
+
+.supply-cards {
+    display: flex;
+    gap: 1rem;
+    margin-bottom: 2rem;
+}
+
+.card {
+    flex: 1;
+    background: var(--bg-panel);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 1.25rem;
+    text-align: center;
+}
+
+.card h2 { margin: 0 0 0.5rem; font-size: 0.9rem; color: var(--text-dim); text-transform: uppercase; letter-spacing: 0.05em; }
+.card .big-number { font-size: 2.5rem; font-weight: 700; margin: 0; color: var(--accent); }
+.card .label { margin: 0; color: var(--text-dim); }
+.card .sub { margin: 0.5rem 0 0; font-size: 0.85rem; color: var(--text-dim); }
+
+.item-form {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    background: var(--bg-panel);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 1rem;
+    margin-bottom: 1.5rem;
+    align-items: end;
+}
+
+.item-form label {
+    display: flex;
+    flex-direction: column;
+    font-size: 0.8rem;
+    color: var(--text-dim);
+    gap: 0.25rem;
+}
+
+.item-form label.wide { flex: 1 1 100%; }
+
+.item-form input, .item-form select {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    color: var(--text);
+    padding: 0.4rem 0.5rem;
+    border-radius: 4px;
+    font-size: 0.95rem;
+}
+
+.form-actions {
+    display: flex;
+    gap: 0.75rem;
+    align-items: center;
+}
+
+button, .item-form button {
+    background: var(--accent);
+    color: #0f1414;
+    border: none;
+    padding: 0.5rem 1rem;
+    border-radius: 4px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.actions button {
+    background: var(--expired);
+    color: white;
+    padding: 0.25rem 0.6rem;
+    font-size: 0.85rem;
+}
+
+.saved-note { color: var(--good); font-size: 0.9rem; }
+
+.inv-table {
+    width: 100%;
+    border-collapse: collapse;
+    background: var(--bg-panel);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+.inv-table th, .inv-table td {
+    text-align: left;
+    padding: 0.5rem 0.75rem;
+    border-bottom: 1px solid var(--border);
+    font-size: 0.9rem;
+}
+
+.inv-table th { color: var(--text-dim); font-weight: 600; }
+.inv-table .actions { display: flex; gap: 0.5rem; align-items: center; white-space: nowrap; }
+.inv-table .actions a { color: var(--text-dim); text-decoration: none; }
+.inv-table .empty { text-align: center; color: var(--text-dim); padding: 1.5rem; }
+
+tr.status-good { border-left: 3px solid var(--good); }
+tr.status-soon { border-left: 3px solid var(--soon); }
+tr.status-expired { border-left: 3px solid var(--expired); }
+tr.status-none { border-left: 3px solid transparent; }
+
+.expiring { margin-top: 2rem; }
+
+.subnav {
+    display: flex;
+    gap: 0.25rem;
+    margin-bottom: 1rem;
+    border-bottom: 1px solid var(--border);
+}
+.subnav a {
+    color: var(--text-dim);
+    text-decoration: none;
+    padding: 0.5rem 0.9rem;
+    font-size: 0.9rem;
+    border-bottom: 2px solid transparent;
+}
+.subnav a.active { color: var(--text); border-bottom-color: var(--accent); }
+.subnav a:hover { color: var(--text); }
+
+.app-footer {
+    display: flex;
+    justify-content: space-between;
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 1rem 1.5rem 2rem;
+    border-top: 1px solid var(--border);
+    color: var(--text-dim);
+    font-size: 0.85rem;
+}
+
+.app-footer a { color: var(--text-dim); }
+.app-footer a:hover { color: var(--text); }

@@ -1,0 +1,16 @@
+{{define "comms_frequencies_form"}}
+<form id="frequencies-form" class="item-form"
+      {{if .}}hx-put="/comms/frequencies/items/{{.ID}}"{{else}}hx-post="/comms/frequencies/items"{{end}}
+      hx-target="#frequencies-table-wrap" hx-swap="outerHTML"
+      hx-on::after-request="if(event.detail.successful) this.reset()">
+    <label>Label<input type="text" name="label" value="{{if .}}{{.Label}}{{end}}" required></label>
+    <label>Frequency (MHz)<input type="text" name="frequency_mhz" value="{{if .}}{{.FrequencyMHz}}{{end}}"></label>
+    <label>Mode<input type="text" name="mode" value="{{if .}}{{.Mode}}{{end}}" placeholder="GMRS, FRS, HAM, ..."></label>
+    <label>Tone<input type="text" name="tone" value="{{if .}}{{.Tone}}{{end}}"></label>
+    <label class="wide">Notes<input type="text" name="notes" value="{{if .}}{{.Notes}}{{end}}"></label>
+    <div class="form-actions">
+        <button type="submit">{{if .}}Save{{else}}Add{{end}}</button>
+        {{if .}}<a href="/comms/frequencies/items/new" hx-get="/comms/frequencies/items/new" hx-target="#frequencies-form-wrap" hx-swap="innerHTML">Cancel</a>{{end}}
+    </div>
+</form>
+{{end}}

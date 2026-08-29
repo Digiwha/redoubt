@@ -1,0 +1,8 @@
+{{define "armory_tabs"}}
+<nav class="subnav">
+    <a href="/armory/firearms/" class="{{if eq . "firearms"}}active{{end}}">Firearms</a>
+    <a href="/armory/ammo/" class="{{if eq . "ammo"}}active{{end}}">Ammunition</a>
+    <a href="/armory/magazines/" class="{{if eq . "magazines"}}active{{end}}">Magazines</a>
+    <a href="/armory/maintenance/" class="{{if eq . "maintenance"}}active{{end}}">Maintenance Log</a>
+</nav>
+{{end}}

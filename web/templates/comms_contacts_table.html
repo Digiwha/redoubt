@@ -1,0 +1,32 @@
+{{define "comms_contacts_table"}}
+<div id="contacts-table-wrap">
+    <table class="inv-table">
+        <thead>
+            <tr>
+                <th>Name</th><th>Callsign</th><th>Preferred freq.</th><th>Phone</th><th></th>
+            </tr>
+        </thead>
+        <tbody>
+            {{range .Items}}
+            <tr>
+                <td>{{.Name}}</td>
+                <td>{{.Callsign}}</td>
+                <td>{{.PreferredFrequency}}</td>
+                <td>{{.Phone}}</td>
+                <td class="actions">
+                    <a href="/comms/contacts/items/{{.ID}}/edit" hx-get="/comms/contacts/items/{{.ID}}/edit" hx-target="#contacts-form-wrap" hx-swap="innerHTML">Edit</a>
+                    <button hx-delete="/comms/contacts/items/{{.ID}}" hx-target="#contacts-table-wrap" hx-swap="outerHTML" hx-confirm="Delete {{.Name}}?">Delete</button>
+                </td>
+            </tr>
+            {{else}}
+            <tr><td colspan="5" class="empty">No contacts yet.</td></tr>
+            {{end}}
+        </tbody>
+    </table>
+</div>
+{{if .ResetForm}}
+<div id="contacts-form-wrap" hx-swap-oob="true">
+    {{template "comms_contacts_form" none}}
+</div>
+{{end}}
+{{end}}

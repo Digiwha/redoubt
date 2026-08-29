@@ -1,0 +1,33 @@
+{{define "armory_ammo_table"}}
+<div id="ammo-table-wrap">
+    <table class="inv-table">
+        <thead>
+            <tr>
+                <th>Caliber</th><th>Quantity</th><th>Type</th><th>Acquired</th><th>Location</th><th></th>
+            </tr>
+        </thead>
+        <tbody>
+            {{range .Items}}
+            <tr>
+                <td>{{.Caliber}}</td>
+                <td>{{.Quantity}}</td>
+                <td>{{.Type}}</td>
+                <td>{{if .AcquiredDate}}{{.AcquiredDate}}{{else}}—{{end}}</td>
+                <td>{{.Location}}</td>
+                <td class="actions">
+                    <a href="/armory/ammo/items/{{.ID}}/edit" hx-get="/armory/ammo/items/{{.ID}}/edit" hx-target="#ammo-form-wrap" hx-swap="innerHTML">Edit</a>
+                    <button hx-delete="/armory/ammo/items/{{.ID}}" hx-target="#ammo-table-wrap" hx-swap="outerHTML" hx-confirm="Delete {{.Caliber}} entry?">Delete</button>
+                </td>
+            </tr>
+            {{else}}
+            <tr><td colspan="6" class="empty">No ammunition yet.</td></tr>
+            {{end}}
+        </tbody>
+    </table>
+</div>
+{{if .ResetForm}}
+<div id="ammo-form-wrap" hx-swap-oob="true">
+    {{template "armory_ammo_form" none}}
+</div>
+{{end}}
+{{end}}

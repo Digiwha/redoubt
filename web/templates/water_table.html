@@ -1,0 +1,34 @@
+{{define "water_table"}}
+<div id="water-table-wrap">
+    <table class="inv-table">
+        <thead>
+            <tr>
+                <th>Name / Source</th><th>Gallons</th><th>Purification</th>
+                <th>Expires</th><th>Location</th><th></th>
+            </tr>
+        </thead>
+        <tbody>
+            {{range .Items}}
+            <tr class="status-{{.Status}}">
+                <td>{{.Name}}</td>
+                <td>{{.Gallons}}</td>
+                <td>{{.PurificationMethod}}</td>
+                <td>{{if .ExpiresAt}}{{.ExpiresAt}}{{else}}—{{end}}</td>
+                <td>{{.Location}}</td>
+                <td class="actions">
+                    <a href="/water/items/{{.ID}}/edit" hx-get="/water/items/{{.ID}}/edit" hx-target="#water-form-wrap" hx-swap="innerHTML">Edit</a>
+                    <button hx-delete="/water/items/{{.ID}}" hx-target="#water-table-wrap" hx-swap="outerHTML" hx-confirm="Delete {{.Name}}?">Delete</button>
+                </td>
+            </tr>
+            {{else}}
+            <tr><td colspan="6" class="empty">No water items yet.</td></tr>
+            {{end}}
+        </tbody>
+    </table>
+</div>
+{{if .ResetForm}}
+<div id="water-form-wrap" hx-swap-oob="true">
+    {{template "water_form" none}}
+</div>
+{{end}}
+{{end}}

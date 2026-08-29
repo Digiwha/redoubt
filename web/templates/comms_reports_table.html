@@ -1,0 +1,32 @@
+{{define "comms_reports_table"}}
+<div id="reports-table-wrap">
+    <table class="inv-table">
+        <thead>
+            <tr>
+                <th>Date</th><th>Contact</th><th>Frequency</th><th>Report</th><th></th>
+            </tr>
+        </thead>
+        <tbody>
+            {{range .Items}}
+            <tr>
+                <td>{{.LoggedAt}}</td>
+                <td>{{.Contact}}</td>
+                <td>{{.FrequencyRef}}</td>
+                <td>{{.Report}}</td>
+                <td class="actions">
+                    <a href="/comms/reports/items/{{.ID}}/edit" hx-get="/comms/reports/items/{{.ID}}/edit" hx-target="#reports-form-wrap" hx-swap="innerHTML">Edit</a>
+                    <button hx-delete="/comms/reports/items/{{.ID}}" hx-target="#reports-table-wrap" hx-swap="outerHTML" hx-confirm="Delete this signal report?">Delete</button>
+                </td>
+            </tr>
+            {{else}}
+            <tr><td colspan="5" class="empty">No signal reports yet.</td></tr>
+            {{end}}
+        </tbody>
+    </table>
+</div>
+{{if .ResetForm}}
+<div id="reports-form-wrap" hx-swap-oob="true">
+    {{template "comms_reports_form" none}}
+</div>
+{{end}}
+{{end}}

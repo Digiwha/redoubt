@@ -1,0 +1,28 @@
+{{define "content"}}
+<h1>Settings</h1>
+<div id="settings-form-wrap">
+    {{template "settings_form" .}}
+</div>
+{{end}}
+
+{{define "settings_form"}}
+<form class="item-form"
+      hx-post="/settings/" hx-target="#settings-form-wrap" hx-swap="innerHTML">
+    <label>Household size
+        <input type="number" min="1" step="1" name="household_size" value="{{.Settings.HouseholdSize}}" required>
+    </label>
+    <label>Units
+        <select name="units">
+            <option value="imperial" {{if eq .Settings.Units "imperial"}}selected{{end}}>Imperial</option>
+            <option value="metric" {{if eq .Settings.Units "metric"}}selected{{end}}>Metric</option>
+        </select>
+    </label>
+    <label class="wide">Location label
+        <input type="text" name="location_label" value="{{.Settings.LocationLabel}}" placeholder="e.g. Main cabin">
+    </label>
+    <div class="form-actions">
+        <button type="submit">Save</button>
+        {{if .Saved}}<span class="saved-note">Saved.</span>{{end}}
+    </div>
+</form>
+{{end}}

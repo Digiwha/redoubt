@@ -1,0 +1,10 @@
+{{define "content"}}
+<h1>Comms Log</h1>
+{{template "comms_tabs" "contacts"}}
+
+<div id="contacts-form-wrap">
+    {{template "comms_contacts_form" none}}
+</div>
+
+{{template "comms_contacts_table" .}}
+{{end}}

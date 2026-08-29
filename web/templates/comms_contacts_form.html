@@ -1,0 +1,16 @@
+{{define "comms_contacts_form"}}
+<form id="contacts-form" class="item-form"
+      {{if .}}hx-put="/comms/contacts/items/{{.ID}}"{{else}}hx-post="/comms/contacts/items"{{end}}
+      hx-target="#contacts-table-wrap" hx-swap="outerHTML"
+      hx-on::after-request="if(event.detail.successful) this.reset()">
+    <label>Name<input type="text" name="name" value="{{if .}}{{.Name}}{{end}}" required></label>
+    <label>Callsign<input type="text" name="callsign" value="{{if .}}{{.Callsign}}{{end}}"></label>
+    <label>Preferred freq.<input type="text" name="preferred_frequency" value="{{if .}}{{.PreferredFrequency}}{{end}}"></label>
+    <label>Phone<input type="text" name="phone" value="{{if .}}{{.Phone}}{{end}}"></label>
+    <label class="wide">Notes<input type="text" name="notes" value="{{if .}}{{.Notes}}{{end}}"></label>
+    <div class="form-actions">
+        <button type="submit">{{if .}}Save{{else}}Add{{end}}</button>
+        {{if .}}<a href="/comms/contacts/items/new" hx-get="/comms/contacts/items/new" hx-target="#contacts-form-wrap" hx-swap="innerHTML">Cancel</a>{{end}}
+    </div>
+</form>
+{{end}}

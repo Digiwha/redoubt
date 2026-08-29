@@ -1,0 +1,20 @@
+# Copy to config.yaml next to the redoubt binary to persist settings.
+# Any value here can still be overridden per-run with the matching flag
+# (-port, -bind, -db); flags always win.
+
+# HTTP port to listen on.
+port: 8080
+
+# Address to bind to. Use "localhost" for single-machine use, or "0.0.0.0"
+# to make the dashboard reachable from other devices on the local network
+# (e.g. a Pi acting as a shared household dashboard).
+bind: localhost
+
+# Path to the SQLite database file. Relative paths are relative to the
+# executable's directory. Defaults to "prepper.db" next to the binary.
+# db: prepper.db
+
+# Household size and unit preference, used to seed the settings table on
+# first run only — after that, edit these from the Settings page instead.
+household_size: 1
+units: imperial

@@ -1,0 +1,19 @@
+{{define "food_form"}}
+<form id="food-form" class="item-form"
+      {{if .}}hx-put="/food/items/{{.ID}}"{{else}}hx-post="/food/items"{{end}}
+      hx-target="#food-table-wrap" hx-swap="outerHTML"
+      hx-on::after-request="if(event.detail.successful) this.reset()">
+    <label>Name<input type="text" name="name" value="{{if .}}{{.Name}}{{end}}" required></label>
+    <label>Category<input type="text" name="category" value="{{if .}}{{.Category}}{{end}}"></label>
+    <label>Quantity<input type="number" step="any" name="quantity" value="{{if .}}{{.Quantity}}{{end}}" required></label>
+    <label>Unit<input type="text" name="unit" value="{{if .}}{{.Unit}}{{end}}" placeholder="cans, lbs, ..."></label>
+    <label>Calories/unit<input type="number" step="any" name="calories_per_unit" value="{{if .}}{{.CaloriesPerUnit}}{{end}}"></label>
+    <label>Expires<input type="date" name="expires_at" value="{{if .}}{{.ExpiresAt}}{{end}}"></label>
+    <label>Location<input type="text" name="location" value="{{if .}}{{.Location}}{{end}}"></label>
+    <label class="wide">Notes<input type="text" name="notes" value="{{if .}}{{.Notes}}{{end}}"></label>
+    <div class="form-actions">
+        <button type="submit">{{if .}}Save{{else}}Add{{end}}</button>
+        {{if .}}<a href="/food/items/new" hx-get="/food/items/new" hx-target="#food-form-wrap" hx-swap="innerHTML">Cancel</a>{{end}}
+    </div>
+</form>
+{{end}}

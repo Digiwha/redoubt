@@ -1,0 +1,9 @@
+{{define "comms_tabs"}}
+<nav class="subnav">
+    <a href="/comms/frequencies/" class="{{if eq . "frequencies"}}active{{end}}">Frequencies</a>
+    <a href="/comms/contacts/" class="{{if eq . "contacts"}}active{{end}}">Contacts</a>
+    <a href="/comms/nets/" class="{{if eq . "nets"}}active{{end}}">Net Schedules</a>
+    <a href="/comms/messages/" class="{{if eq . "messages"}}active{{end}}">Message Log</a>
+    <a href="/comms/reports/" class="{{if eq . "reports"}}active{{end}}">Signal Reports</a>
+</nav>
+{{end}}

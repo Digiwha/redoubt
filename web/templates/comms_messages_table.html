@@ -1,0 +1,33 @@
+{{define "comms_messages_table"}}
+<div id="messages-table-wrap">
+    <table class="inv-table">
+        <thead>
+            <tr>
+                <th>Date</th><th>From</th><th>To</th><th>Frequency</th><th>Summary</th><th></th>
+            </tr>
+        </thead>
+        <tbody>
+            {{range .Items}}
+            <tr>
+                <td>{{.LoggedAt}}</td>
+                <td>{{.FromParty}}</td>
+                <td>{{.ToParty}}</td>
+                <td>{{.FrequencyRef}}</td>
+                <td>{{.Summary}}</td>
+                <td class="actions">
+                    <a href="/comms/messages/items/{{.ID}}/edit" hx-get="/comms/messages/items/{{.ID}}/edit" hx-target="#messages-form-wrap" hx-swap="innerHTML">Edit</a>
+                    <button hx-delete="/comms/messages/items/{{.ID}}" hx-target="#messages-table-wrap" hx-swap="outerHTML" hx-confirm="Delete this message log entry?">Delete</button>
+                </td>
+            </tr>
+            {{else}}
+            <tr><td colspan="6" class="empty">No message log entries yet.</td></tr>
+            {{end}}
+        </tbody>
+    </table>
+</div>
+{{if .ResetForm}}
+<div id="messages-form-wrap" hx-swap-oob="true">
+    {{template "comms_messages_form" none}}
+</div>
+{{end}}
+{{end}}

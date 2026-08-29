@@ -1,0 +1,10 @@
+{{define "content"}}
+<h1>Armory</h1>
+{{template "armory_tabs" "magazines"}}
+
+<div id="magazines-form-wrap">
+    {{template "armory_magazines_form" none}}
+</div>
+
+{{template "armory_magazines_table" .}}
+{{end}}

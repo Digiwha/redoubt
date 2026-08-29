@@ -1,0 +1,343 @@
+:root {
+    /* -- PALETTE (sourced from the Redoubt app's web/static/css/app.css) -- */
+    --bg-body: #0f1414;
+    --bg-surface: #171d1d;
+    --bg-surface-2: #1d2626;
+
+    --border-main: #2a3232;
+    --border-highlight: #3d4a4a;
+
+    --primary: #4f9d69;       /* app --accent */
+    --primary-dim: rgba(79, 157, 105, 0.15);
+
+    --planned: #d9a441;        /* app --soon, reused for "planned" status */
+
+    --text-main: #e4e8e6;
+    --text-muted: #9aa6a3;
+
+    --font-ui: 'Inter', system-ui, -apple-system, sans-serif;
+    --font-mono: 'JetBrains Mono', 'Courier New', monospace;
+
+    --radius: 6px;            /* Slight rounding, not pill-shaped */
+    --max-width: 1200px;
+}
+
+/* --- RESET & BASE --- */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; }
+
+body {
+    background-color: var(--bg-body);
+    color: var(--text-main);
+    font-family: var(--font-ui);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+
+    /* Technical Grid Background Pattern */
+    background-image:
+        linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+    background-size: 40px 40px;
+}
+
+/* --- TYPOGRAPHY --- */
+h1, h2, h3, h4 {
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    line-height: 1.2;
+    color: #fff;
+}
+
+h1 { font-size: 3.5rem; }
+h2 { font-size: 2.2rem; }
+h3 { font-size: 1.2rem; font-family: var(--font-mono); letter-spacing: 0; }
+
+p { color: var(--text-muted); font-size: 1.05rem; }
+
+a { text-decoration: none; color: inherit; transition: 0.2s; }
+
+code {
+    font-family: var(--font-mono);
+    font-size: 0.9em;
+}
+
+/* --- UTILITIES --- */
+.container {
+    max-width: var(--max-width);
+    margin: 0 auto;
+    padding: 0 24px;
+}
+
+.text-accent { color: var(--primary); }
+.mono { font-family: var(--font-mono); }
+
+/* --- NAVBAR --- */
+.navbar {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(15, 20, 20, 0.8);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border-main);
+    padding: 16px 0;
+}
+
+.navbar .container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    font-weight: 800;
+    font-size: 1.1rem;
+    letter-spacing: 0.04em;
+    color: var(--primary);
+}
+
+.nav-links { display: flex; align-items: center; }
+
+.nav-links a {
+    font-size: 0.9rem;
+    font-weight: 600;
+    margin-left: 32px;
+    color: var(--text-muted);
+}
+
+.nav-links a:hover { color: #fff; }
+.nav-links a.active { color: var(--primary); }
+
+.nav-links a.btn-small { color: var(--text-main); }
+
+/* --- BUTTONS --- */
+.btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 12px 24px;
+    border-radius: var(--radius);
+    font-weight: 600;
+    font-size: 0.95rem;
+    transition: all 0.2s ease;
+    cursor: pointer;
+    border: 1px solid transparent;
+}
+
+.btn-primary {
+    background: var(--primary);
+    color: #0f1414;
+    box-shadow: 0 0 15px var(--primary-dim);
+}
+
+.btn-primary:hover {
+    background: #5fb379;
+    transform: translateY(-1px);
+    box-shadow: 0 0 25px var(--primary-dim);
+}
+
+.btn-small {
+    background: var(--bg-surface);
+    border: 1px solid var(--border-main);
+    color: var(--text-main);
+    padding: 8px 16px;
+    font-size: 0.85rem;
+}
+
+.btn-small:hover {
+    border-color: var(--text-muted);
+    background: var(--bg-surface-2);
+}
+
+/* --- HERO SECTION --- */
+.hero {
+    padding: 140px 0 100px;
+    position: relative;
+    border-bottom: 1px solid var(--border-main);
+    background: radial-gradient(circle at center, var(--primary-dim) 0%, transparent 70%);
+}
+
+.hero-ctas {
+    display: flex;
+    gap: 16px;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+.badge {
+    display: inline-block;
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    color: var(--primary);
+    background: var(--primary-dim);
+    border: 1px solid rgba(79, 157, 105, 0.3);
+    padding: 4px 10px;
+    border-radius: 4px;
+    margin-bottom: 24px;
+}
+
+.lead {
+    font-size: 1.25rem;
+    line-height: 1.6;
+    margin-bottom: 40px;
+    color: #a5b0ad;
+}
+
+/* --- CARDS & GRID --- */
+.section { padding: 100px 0; }
+.bg-darker { background: #0c1111; border-top: 1px solid var(--border-main); border-bottom: 1px solid var(--border-main); }
+
+.section-header { text-align: center; margin-bottom: 24px; }
+.divider { width: 60px; height: 3px; background: var(--primary); margin: 20px auto; border-radius: 2px; }
+.subtext { max-width: 500px; margin: 0 auto; }
+
+.grid-3 {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 32px;
+}
+
+.feature-card {
+    background: var(--bg-surface);
+    border: 1px solid var(--border-main);
+    padding: 40px;
+    border-radius: var(--radius);
+    transition: 0.2s;
+}
+
+.feature-card:hover {
+    border-color: var(--border-highlight);
+    transform: translateY(-2px);
+}
+
+.feature-icon {
+    font-size: 1.8rem;
+    color: var(--primary);
+    margin-bottom: 24px;
+    opacity: 0.9;
+}
+
+/* --- MODULES GRID --- */
+.product-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 24px;
+    margin-top: 60px;
+}
+
+.product-card {
+    background: var(--bg-surface);
+    border: 1px solid var(--border-main);
+    padding: 32px;
+    border-radius: var(--radius);
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    overflow: hidden;
+    transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+/* Available module styling */
+.product-card.active {
+    border: 1px solid var(--primary);
+    background: linear-gradient(180deg, var(--primary-dim) 0%, var(--bg-surface) 100%);
+    box-shadow: 0 4px 30px rgba(0, 0, 0, 0.3);
+}
+
+.product-card.active:hover {
+    box-shadow: 0 10px 40px var(--primary-dim);
+    transform: translateY(-4px);
+}
+
+/* Planned module styling */
+.product-card.dev {
+    opacity: 0.7;
+    border-style: dashed;
+}
+
+.product-card.dev:hover {
+    opacity: 1;
+    border-color: var(--border-highlight);
+    background: var(--bg-surface-2);
+}
+
+.card-status {
+    position: absolute;
+    top: 16px;
+    right: 16px;
+    font-family: var(--font-mono);
+    font-size: 0.65rem;
+    font-weight: 700;
+    padding: 4px 8px;
+    border-radius: 4px;
+    letter-spacing: 0.5px;
+}
+
+.status-live {
+    color: var(--primary);
+    background: var(--primary-dim);
+    border: 1px solid rgba(79, 157, 105, 0.2);
+}
+
+.status-dev {
+    color: var(--planned);
+    background: rgba(217, 164, 65, 0.12);
+    border: 1px solid rgba(217, 164, 65, 0.25);
+}
+
+.card-icon { font-size: 2rem; margin-bottom: 20px; color: var(--text-main); }
+.active .card-icon { color: var(--primary); }
+
+.card-desc { margin-bottom: 8px; }
+
+/* --- GET STARTED / INSTALL --- */
+.install-box {
+    background: var(--bg-surface);
+    border: 1px solid var(--border-main);
+    border-radius: var(--radius);
+    max-width: 720px;
+    margin: 60px auto 0;
+    overflow: hidden;
+}
+
+.install-box pre {
+    margin: 0;
+    padding: 28px 32px;
+    font-family: var(--font-mono);
+    font-size: 0.9rem;
+    color: var(--text-main);
+    overflow-x: auto;
+    line-height: 1.8;
+}
+
+.install-box .comment { color: var(--text-muted); }
+.install-box .prompt { color: var(--primary); }
+
+.install-note {
+    text-align: center;
+    margin-top: 20px;
+    font-size: 0.9rem;
+}
+
+/* --- FOOTER --- */
+footer {
+    padding: 60px 0;
+    border-top: 1px solid var(--border-main);
+    background: #0a0e0e;
+    font-size: 0.9rem;
+}
+
+.footer-content { display: flex; justify-content: space-between; align-items: center; }
+.footer-left p { margin-top: 4px; }
+.footer-right a { margin-left: 24px; color: var(--text-muted); }
+.footer-right a:hover { color: var(--text-main); }
+
+/* --- MOBILE --- */
+@media (max-width: 768px) {
+    h1 { font-size: 2.5rem; }
+    .hero { padding: 100px 0 60px; }
+    .footer-content { flex-direction: column; gap: 20px; text-align: center; }
+    .footer-right a { margin: 0 10px; }
+    .product-grid { grid-template-columns: 1fr; }
+    .install-box pre { font-size: 0.8rem; padding: 20px; }
+}

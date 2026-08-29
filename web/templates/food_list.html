@@ -1,0 +1,9 @@
+{{define "content"}}
+<h1>Food Inventory</h1>
+
+<div id="food-form-wrap">
+    {{template "food_form" none}}
+</div>
+
+{{template "food_table" .}}
+{{end}}

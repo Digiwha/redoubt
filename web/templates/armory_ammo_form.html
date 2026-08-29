@@ -1,0 +1,17 @@
+{{define "armory_ammo_form"}}
+<form id="ammo-form" class="item-form"
+      {{if .}}hx-put="/armory/ammo/items/{{.ID}}"{{else}}hx-post="/armory/ammo/items"{{end}}
+      hx-target="#ammo-table-wrap" hx-swap="outerHTML"
+      hx-on::after-request="if(event.detail.successful) this.reset()">
+    <label>Caliber<input type="text" name="caliber" value="{{if .}}{{.Caliber}}{{end}}" required></label>
+    <label>Quantity<input type="number" step="1" name="quantity" value="{{if .}}{{.Quantity}}{{end}}" required></label>
+    <label>Type<input type="text" name="type" value="{{if .}}{{.Type}}{{end}}" placeholder="FMJ, HP, ..."></label>
+    <label>Acquired<input type="date" name="acquired_date" value="{{if .}}{{.AcquiredDate}}{{end}}"></label>
+    <label>Location<input type="text" name="location" value="{{if .}}{{.Location}}{{end}}"></label>
+    <label class="wide">Notes<input type="text" name="notes" value="{{if .}}{{.Notes}}{{end}}"></label>
+    <div class="form-actions">
+        <button type="submit">{{if .}}Save{{else}}Add{{end}}</button>
+        {{if .}}<a href="/armory/ammo/items/new" hx-get="/armory/ammo/items/new" hx-target="#ammo-form-wrap" hx-swap="innerHTML">Cancel</a>{{end}}
+    </div>
+</form>
+{{end}}

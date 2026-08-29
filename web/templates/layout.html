@@ -1,0 +1,32 @@
+{{define "layout"}}
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Redoubt</title>
+    <link rel="stylesheet" href="/static/css/app.css">
+    <script src="/static/js/htmx.min.js"></script>
+</head>
+<body>
+    <header class="topbar">
+        <div class="brand">Redoubt</div>
+        <nav>
+            <a href="/">Dashboard</a>
+            <a href="/food/">Food</a>
+            <a href="/water/">Water</a>
+            <a href="/armory/firearms/">Armory</a>
+            <a href="/comms/frequencies/">Comms</a>
+            <a href="/settings/">Settings</a>
+        </nav>
+    </header>
+    <main class="content">
+        {{template "content" .}}
+    </main>
+    <footer class="app-footer">
+        <span class="version">Redoubt {{version}}</span>
+        <a href="{{feedbackMailto}}">Report a bug / suggest a feature</a>
+    </footer>
+</body>
+</html>
+{{end}}

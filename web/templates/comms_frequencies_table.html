@@ -1,0 +1,32 @@
+{{define "comms_frequencies_table"}}
+<div id="frequencies-table-wrap">
+    <table class="inv-table">
+        <thead>
+            <tr>
+                <th>Label</th><th>Frequency (MHz)</th><th>Mode</th><th>Tone</th><th></th>
+            </tr>
+        </thead>
+        <tbody>
+            {{range .Items}}
+            <tr>
+                <td>{{.Label}}</td>
+                <td>{{.FrequencyMHz}}</td>
+                <td>{{.Mode}}</td>
+                <td>{{.Tone}}</td>
+                <td class="actions">
+                    <a href="/comms/frequencies/items/{{.ID}}/edit" hx-get="/comms/frequencies/items/{{.ID}}/edit" hx-target="#frequencies-form-wrap" hx-swap="innerHTML">Edit</a>
+                    <button hx-delete="/comms/frequencies/items/{{.ID}}" hx-target="#frequencies-table-wrap" hx-swap="outerHTML" hx-confirm="Delete {{.Label}}?">Delete</button>
+                </td>
+            </tr>
+            {{else}}
+            <tr><td colspan="5" class="empty">No frequencies yet.</td></tr>
+            {{end}}
+        </tbody>
+    </table>
+</div>
+{{if .ResetForm}}
+<div id="frequencies-form-wrap" hx-swap-oob="true">
+    {{template "comms_frequencies_form" none}}
+</div>
+{{end}}
+{{end}}

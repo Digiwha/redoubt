@@ -1,0 +1,20 @@
+{{define "armory_firearms_form"}}
+<form id="firearms-form" class="item-form"
+      {{if .}}hx-put="/armory/firearms/items/{{.ID}}"{{else}}hx-post="/armory/firearms/items"{{end}}
+      hx-target="#firearms-table-wrap" hx-swap="outerHTML"
+      hx-on::after-request="if(event.detail.successful) this.reset()">
+    <label>Name<input type="text" name="name" value="{{if .}}{{.Name}}{{end}}" required></label>
+    <label>Make<input type="text" name="make" value="{{if .}}{{.Make}}{{end}}"></label>
+    <label>Model<input type="text" name="model" value="{{if .}}{{.Model}}{{end}}"></label>
+    <label>Caliber<input type="text" name="caliber" value="{{if .}}{{.Caliber}}{{end}}"></label>
+    <label>Serial #<input type="text" name="serial_number" value="{{if .}}{{.SerialNumber}}{{end}}"></label>
+    <label>Acquired<input type="date" name="acquired_date" value="{{if .}}{{.AcquiredDate}}{{end}}"></label>
+    <label>Round count<input type="number" step="1" name="round_count" value="{{if .}}{{.RoundCount}}{{else}}0{{end}}"></label>
+    <label>Location<input type="text" name="location" value="{{if .}}{{.Location}}{{end}}"></label>
+    <label class="wide">Notes<input type="text" name="notes" value="{{if .}}{{.Notes}}{{end}}"></label>
+    <div class="form-actions">
+        <button type="submit">{{if .}}Save{{else}}Add{{end}}</button>
+        {{if .}}<a href="/armory/firearms/items/new" hx-get="/armory/firearms/items/new" hx-target="#firearms-form-wrap" hx-swap="innerHTML">Cancel</a>{{end}}
+    </div>
+</form>
+{{end}}

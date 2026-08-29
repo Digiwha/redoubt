@@ -1,0 +1,31 @@
+{{define "comms_nets_table"}}
+<div id="nets-table-wrap">
+    <table class="inv-table">
+        <thead>
+            <tr>
+                <th>Name</th><th>Frequency</th><th>Day/Time</th><th></th>
+            </tr>
+        </thead>
+        <tbody>
+            {{range .Items}}
+            <tr>
+                <td>{{.Name}}</td>
+                <td>{{.FrequencyRef}}</td>
+                <td>{{.DayTime}}</td>
+                <td class="actions">
+                    <a href="/comms/nets/items/{{.ID}}/edit" hx-get="/comms/nets/items/{{.ID}}/edit" hx-target="#nets-form-wrap" hx-swap="innerHTML">Edit</a>
+                    <button hx-delete="/comms/nets/items/{{.ID}}" hx-target="#nets-table-wrap" hx-swap="outerHTML" hx-confirm="Delete {{.Name}}?">Delete</button>
+                </td>
+            </tr>
+            {{else}}
+            <tr><td colspan="4" class="empty">No net schedules yet.</td></tr>
+            {{end}}
+        </tbody>
+    </table>
+</div>
+{{if .ResetForm}}
+<div id="nets-form-wrap" hx-swap-oob="true">
+    {{template "comms_nets_form" none}}
+</div>
+{{end}}
+{{end}}
